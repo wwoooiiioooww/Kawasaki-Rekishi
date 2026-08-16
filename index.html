@@ -1,0 +1,2017 @@
+<meta charset="utf-8">
+<title>ふたつの川と、お祭りのまち</title>
+<meta name="description" content="川崎市幸区のお祭り・水の神さま・100年のうつりかわりを小学5年生むけにまとめた地域たんけんブック。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ============================================================
+   トークン（色・書体）
+   ライト＝素の :root、ダークはメディアクエリと data-theme の両方で上書き
+   ============================================================ */
+:root{
+  /* 紙とインク */
+  --paper:      #F2F4F1;
+  --card:       #FFFFFF;
+  --card-2:     #E9EDE8;
+  --ink:        #16232C;
+  --ink-2:      #4C5C65;
+  --rule:       #CAD3CD;
+
+  /* 主役の色 */
+  --ai:         #1D3A5F;  /* 藍：法被と夜の川 */
+  --ai-soft:    #DCE4EC;
+  --kawa:       #23707F;  /* 川の青緑：リンクと水の話 */
+  --chochin:    #B87400;  /* 提灯の山吹：ここぞの一点 */
+  --chochin-bg: #F7EBCE;
+  --sasa:       #4F7A3E;  /* 笹の緑 */
+  --sasa-bg:    #E2ECDB;
+
+  /* 章の帯（地と文字をセットで持つ） */
+  --band:       #1D3A5F;
+  --band-ink:   #EDF2F0;
+  --band-wave:  #375D80;
+  --on-ai:      #F2F4F1;  /* 藍のうえに置く文字色 */
+
+  --shadow: 0 1px 0 rgba(22,35,44,.05), 0 10px 30px -22px rgba(22,35,44,.55);
+
+  /* 書体：CDNを使わず端末のフォントで組む */
+  --f-min: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Songti SC", serif;
+  --f-go:  "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, sans-serif;
+  --f-maru:"Hiragino Maru Gothic ProN", "Rounded Mplus 1c", var(--f-go);
+  --f-num: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:      #0F1A20;
+    --card:       #16232B;
+    --card-2:     #1D2E37;
+    --ink:        #E7EDE9;
+    --ink-2:      #A3B3BB;
+    --rule:       #2C3E48;
+
+    --ai:         #93BEDF;
+    --ai-soft:    #1C3243;
+    --kawa:       #6CC0CE;
+    --chochin:    #EDB44A;
+    --chochin-bg: #33280F;
+    --sasa:       #91C471;
+    --sasa-bg:    #1D2C19;
+
+    --band:       #14303F;
+    --band-ink:   #DDE9F0;
+    --band-wave:  #24475C;
+    --on-ai:      #0F1A20;
+
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 30px -20px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:      #0F1A20;
+  --card:       #16232B;
+  --card-2:     #1D2E37;
+  --ink:        #E7EDE9;
+  --ink-2:      #A3B3BB;
+  --rule:       #2C3E48;
+
+  --ai:         #93BEDF;
+  --ai-soft:    #1C3243;
+  --kawa:       #6CC0CE;
+  --chochin:    #EDB44A;
+  --chochin-bg: #33280F;
+  --sasa:       #91C471;
+  --sasa-bg:    #1D2C19;
+
+  --band:       #14303F;
+  --band-ink:   #DDE9F0;
+  --band-wave:  #24475C;
+  --on-ai:      #0F1A20;
+
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 30px -20px rgba(0,0,0,.8);
+}
+
+/* ============================================================
+   下じき
+   ============================================================ */
+*{ box-sizing: border-box; }
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-go);
+  font-size: 17px;
+  line-height: 1.95;
+  -webkit-text-size-adjust: 100%;
+  text-spacing-trim: trim-start;
+}
+@media (min-width: 40rem){ body{ font-size: 17.5px; } }
+
+.wrap{
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5vw, 2.25rem);
+}
+
+p{ margin: 0 0 1.15em; }
+strong, b{ font-weight: 700; }
+a{ color: var(--kawa); text-underline-offset: .18em; }
+a:focus-visible, summary:focus-visible, button:focus-visible{
+  outline: 3px solid var(--chochin);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+ruby rt{ font-size: .5em; font-weight: 400; letter-spacing: .02em; }
+
+/* ============================================================
+   表紙
+   ============================================================ */
+.cover{
+  background-color: var(--band);
+  color: var(--band-ink);
+  /* 青海波（せいがいは）：川と波の文様を2層で重ねる */
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 28%, var(--band-wave) 29%, var(--band-wave) 33%, transparent 34%, transparent 56%, var(--band-wave) 57%, var(--band-wave) 61%, transparent 62%),
+    radial-gradient(circle at 50% 100%, transparent 28%, var(--band-wave) 29%, var(--band-wave) 33%, transparent 34%, transparent 56%, var(--band-wave) 57%, var(--band-wave) 61%, transparent 62%);
+  background-size: 72px 36px, 72px 36px;
+  background-position: 0 0, 36px 18px;
+  padding-block: clamp(2.5rem, 9vw, 5rem) clamp(2rem, 7vw, 3.5rem);
+  border-bottom: 5px solid var(--chochin);
+}
+.cover .wrap > *{ position: relative; }
+.eyebrow{
+  font-family: var(--f-go);
+  font-size: .8rem;
+  letter-spacing: .22em;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  opacity: .85;
+}
+.cover h1{
+  font-family: var(--f-min);
+  font-size: clamp(2.1rem, 8.5vw, 3.5rem);
+  line-height: 1.32;
+  font-weight: 600;
+  margin: 0 0 .5rem;
+  text-wrap: balance;
+  letter-spacing: .01em;
+}
+.cover .sub{
+  font-family: var(--f-min);
+  font-size: clamp(1rem, 3.4vw, 1.2rem);
+  margin: 0 0 1.75rem;
+  opacity: .9;
+}
+.cover .lead{
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 2;
+}
+.cover .byline{
+  margin-top: 2rem;
+  font-size: .85rem;
+  opacity: .8;
+  border-top: 1px solid color-mix(in srgb, var(--band-ink) 30%, transparent);
+  padding-top: .9rem;
+}
+
+/* ============================================================
+   章の帯と見出し
+   ============================================================ */
+.chapter-open{
+  background: var(--band);
+  color: var(--band-ink);
+  margin-top: 3.5rem;
+  padding-block: clamp(1.5rem, 5vw, 2.25rem);
+}
+.chapter-open .kai{
+  font-family: var(--f-min);
+  font-size: .95rem;
+  letter-spacing: .3em;
+  opacity: .8;
+  margin: 0 0 .35rem;
+}
+.chapter-open h2{
+  font-family: var(--f-min);
+  font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+}
+.chapter-open .abstract{
+  margin: .85rem 0 0;
+  font-size: .95rem;
+  opacity: .88;
+  max-width: 34rem;
+}
+
+h3{
+  font-family: var(--f-min);
+  font-size: clamp(1.25rem, 4.4vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 2.75rem 0 .9rem;
+  padding-left: .75rem;
+  border-left: 5px solid var(--chochin);
+  text-wrap: balance;
+}
+h4{
+  font-family: var(--f-go);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ai);
+  margin: 2rem 0 .6rem;
+}
+section[id]{ scroll-margin-top: 1rem; }
+
+/* ============================================================
+   もくじ
+   ============================================================ */
+.toc{
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  padding: clamp(1.2rem, 4vw, 1.75rem);
+  margin-block: 2.5rem;
+}
+.toc h2{
+  font-family: var(--f-min);
+  font-size: 1.2rem;
+  margin: 0 0 .9rem;
+  letter-spacing: .12em;
+}
+.toc ol{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .35rem;
+  counter-reset: toc;
+}
+.toc li{ counter-increment: toc; }
+.toc a{
+  display: flex;
+  gap: .7rem;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--ink);
+  padding: .35rem .4rem;
+  border-radius: 4px;
+}
+.toc a:hover{ background: var(--ai-soft); }
+.toc a::before{
+  content: counter(toc, cjk-ideographic);
+  font-family: var(--f-min);
+  color: var(--chochin);
+  font-weight: 700;
+  min-width: 1.6em;
+  text-align: center;
+  flex: none;
+}
+.toc a span{ color: var(--ink-2); font-size: .85em; }
+
+/* ============================================================
+   本文まわりの部品
+   ============================================================ */
+.note{
+  font-family: var(--f-maru);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--sasa);
+  border-radius: 4px;
+  padding: 1.1rem 1.25rem .3rem;
+  margin-block: 1.8rem;
+}
+.note .note-title{
+  font-weight: 700;
+  color: var(--sasa);
+  font-size: .92rem;
+  letter-spacing: .06em;
+  margin: 0 0 .5rem;
+}
+.note p:last-child{ margin-bottom: 1.1rem; }
+
+.caution{
+  border-left-color: var(--chochin);
+  background: var(--chochin-bg);
+}
+.caution .note-title{ color: var(--chochin); }
+
+blockquote.pull{
+  font-family: var(--f-min);
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  line-height: 1.75;
+  color: var(--ai);
+  margin: 2.25rem 0;
+  padding: 0 0 0 1.2rem;
+  border-left: 3px solid var(--ai);
+}
+blockquote.pull p{ margin: 0; }
+
+/* ============================================================
+   挿絵の枠
+   ============================================================ */
+.fig{ margin: 2.25rem 0; }
+.fig-frame{
+  aspect-ratio: 4 / 3;
+  border: 2px dashed var(--ai);
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in srgb, var(--ai) 5%, transparent) 11px 12px),
+    var(--card);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: .5rem;
+  padding: 1.5rem;
+}
+.fig-no{
+  font-family: var(--f-min);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ai);
+  letter-spacing: .12em;
+}
+.fig-hint{
+  margin: 0;
+  font-family: var(--f-maru);
+  font-size: .88rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.fig-hint b{ color: var(--ink); font-weight: 700; }
+
+/* 表紙の枠は、藍の帯の上に置くので配色を入れかえる */
+.fig-frame--cover{
+  margin-top: 2rem;
+  aspect-ratio: 16 / 9;
+  border-color: color-mix(in srgb, var(--band-ink) 55%, transparent);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in srgb, var(--band-ink) 8%, transparent) 11px 12px),
+    color-mix(in srgb, var(--band-ink) 6%, transparent);
+}
+.fig-frame--cover .fig-no,
+.fig-frame--cover .fig-hint,
+.fig-frame--cover .fig-hint b{ color: var(--band-ink); }
+figcaption{
+  font-size: .87rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-top: .7rem;
+  padding-left: .1rem;
+}
+figcaption b{ color: var(--ai); }
+
+.prompt{
+  margin-top: .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card-2);
+  font-size: .85rem;
+}
+details.prompt summary{
+  cursor: pointer;
+  padding: .5rem .8rem;
+  font-weight: 700;
+  color: var(--kawa);
+  list-style-position: inside;
+}
+details.prompt[open] summary{ border-bottom: 1px solid var(--rule); }
+.prompt-body{ padding: .8rem; }
+.prompt-aim{
+  margin: 0 0 .6rem;
+  font-family: var(--f-maru);
+  color: var(--ink-2);
+}
+.prompt pre{
+  margin: 0 0 .6rem;
+  padding: .8rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--f-num);
+  font-size: .78rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+button.copy{
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  font-family: var(--f-go);
+  color: var(--on-ai);
+  background: var(--ai);
+  border: 0;
+  border-radius: 4px;
+  padding: .4rem .9rem;
+  cursor: pointer;
+}
+button.copy:hover{ opacity: .88; }
+
+/* ============================================================
+   神社カード（第二章）
+   ============================================================ */
+.cards{
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0;
+}
+@media (min-width: 34rem){ .cards{ grid-template-columns: 1fr 1fr; } }
+.card{
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-head{
+  background: var(--ai-soft);
+  border-bottom: 1px solid var(--rule);
+  padding: .8rem 1rem .7rem;
+}
+.card-head h4{
+  margin: 0;
+  font-family: var(--f-min);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--ai);
+}
+.card-head .where{
+  font-size: .78rem;
+  color: var(--ink-2);
+  margin: .2rem 0 0;
+}
+.card-body{
+  padding: .85rem 1rem 1rem;
+  display: grid;
+  gap: .5rem;
+  font-size: .87rem;
+  line-height: 1.75;
+}
+.card-body dl{ margin: 0; display: grid; grid-template-columns: 5.2em 1fr; gap: .25rem .6rem; }
+.card-body dt{
+  font-weight: 700;
+  color: var(--kawa);
+  font-size: .78rem;
+  letter-spacing: .04em;
+}
+.card-body dd{ margin: 0; }
+.card-body .pick{
+  margin-top: .35rem;
+  padding-top: .6rem;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--f-maru);
+}
+.card-body .pick b{ color: var(--chochin); }
+
+/* ============================================================
+   表
+   ============================================================ */
+.scroller{
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+}
+table{
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 34rem;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+th, td{
+  border-bottom: 1px solid var(--rule);
+  padding: .6rem .8rem;
+  text-align: left;
+  vertical-align: top;
+}
+thead th{
+  background: var(--ai-soft);
+  color: var(--ai);
+  font-size: .8rem;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+tbody tr:last-child td{ border-bottom: 0; }
+td:first-child, th:first-child{ font-weight: 700; }
+.num{ font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ============================================================
+   ポスター用ネタ（第六章）
+   ============================================================ */
+.topic{
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--chochin);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  padding: clamp(1.1rem, 4vw, 1.6rem);
+  margin: 1.75rem 0;
+}
+.topic .tag{
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--chochin);
+  margin: 0 0 .5rem;
+}
+.topic h3{
+  margin: 0 0 .9rem;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.15rem, 4.2vw, 1.35rem);
+}
+.copyline{
+  font-family: var(--f-min);
+  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--ai);
+  background: var(--chochin-bg);
+  border-radius: 4px;
+  padding: .9rem 1rem;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+
+/* ============================================================
+   ことばのじてん
+   ============================================================ */
+.glossary{
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.glossary div{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+  padding: .7rem .2rem;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 34rem){
+  .glossary div{ grid-template-columns: 11rem 1fr; }
+}
+.glossary dt{ font-weight: 700; color: var(--ai); font-size: .95rem; }
+.glossary dd{ margin: 0; font-size: .9rem; line-height: 1.8; color: var(--ink-2); }
+
+/* ============================================================
+   もどるリンク・フッター
+   ============================================================ */
+.backtop{
+  display: inline-block;
+  margin: 2.25rem 0 0;
+  font-size: .82rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: .3rem .95rem;
+}
+.backtop:hover{ background: var(--card); color: var(--ink); }
+
+footer{
+  margin-top: 4rem;
+  background: var(--band);
+  color: var(--band-ink);
+  padding-block: 2.5rem 3rem;
+  font-size: .85rem;
+  line-height: 1.9;
+}
+footer h2{
+  font-family: var(--f-min);
+  font-size: 1.15rem;
+  margin: 0 0 .8rem;
+}
+footer p{ opacity: .88; }
+footer ul{ padding-left: 1.2em; margin: 0 0 1.1em; opacity: .88; }
+
+hr.sep{
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 3rem 0 0;
+}
+
+/* ============================================================
+   印刷（挿絵の枠は空のまま残す）
+   ============================================================ */
+@media print{
+  :root{ --paper:#fff; --card:#fff; --card-2:#fff; --ink:#000; --ink-2:#333; --rule:#999; }
+  body{ font-size: 11pt; line-height: 1.8; background:#fff; }
+  .noprint{ display: none !important; }
+  .cover, .chapter-open, footer{
+    background: #fff !important;
+    color: #000 !important;
+    background-image: none !important;
+    border-bottom: 2px solid #000;
+  }
+  .cover{ border-bottom: 3px double #000; }
+  .chapter-open{ border-top: 2px solid #000; }
+  .fig, .card, .topic, .note, .scroller{ break-inside: avoid; }
+  .chapter-open{ break-before: page; }
+  a{ color: #000; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
+</style>
+
+<!-- ============================================================
+     表紙
+     ============================================================ -->
+<header class="cover">
+  <div class="wrap">
+    <p class="eyebrow">川崎市幸区　地いきたんけんブック</p>
+    <h1>ふたつの川と、<br>お祭りのまち</h1>
+    <p class="sub">幸区のお祭り・水の神さま・100年のうつりかわり</p>
+    <p class="lead">
+      わたしたちの<ruby>幸区<rt>さいわいく</rt></ruby>は、北がわに<ruby>多摩川<rt>たまがわ</rt></ruby>、南西がわに<ruby>鶴見川<rt>つるみがわ</rt></ruby>という、ふたつの大きな川にはさまれた、たいらな土地です。
+      川はゆたかなめぐみを運んでくれる一方で、なんども<ruby>洪水<rt>こうずい</rt></ruby>をおこしました。
+      この本は、そんな川とたたかい、川に手を合わせてきた人たちがつくった「お祭り」の物語です。
+    </p>
+    <div class="fig-frame fig-frame--cover" aria-hidden="true">
+      <span class="fig-no">表紙の絵</span>
+      <p class="fig-hint"><b>ここに絵をはる</b><br>夕方の多摩川と、お神輿の行列<br>（図19とおなじ絵でOK）</p>
+    </div>
+
+    <p class="byline">
+      幸町小学校 <ruby>創立<rt>そうりつ</rt></ruby>100<ruby>周年<rt>しゅうねん</rt></ruby>　総合的な学習の時間　ポスター・冊子づくり用の資料
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ========================================================
+       この本の使い方 ＋ もくじ
+       ======================================================== -->
+  <section id="howto">
+    <h3>この本の使い方</h3>
+    <p>
+      この本は、<b>そのまま読んでもいい</b>し、<b>ポスターや冊子のネタさがしに使ってもいい</b>ようにできています。
+      「これ、おもしろい！」と思ったところに<ruby>付箋<rt>ふせん</rt></ruby>をはって、あとから<a href="#ch6">第六章</a>のネタ集とくらべてみてください。
+    </p>
+    <p>
+      絵が入るところは、<b>点線のわく</b>になっています。自分でかいた絵をはってもいいし、自分でとった写真をはってもかまいません。
+    </p>
+
+    <div class="note caution">
+      <p class="note-title">⚠ 大事な約束</p>
+      <p>
+        この本に出てくる話には、<b>「言いつたえ（伝説）」と「たしかな記録」がまざっています</b>。
+        言いつたえには、地いきによってちがう言い方が残っていることもあります。
+        ポスターに書くときは「〜と<ruby>伝<rt>つた</rt></ruby>えられています」と書くか、じっさいに神社の<ruby>掲示板<rt>けいじばん</rt></ruby>を見たり、<ruby>宮司<rt>ぐうじ</rt></ruby>さんや地いきの人に聞いてたしかめましょう。
+      </p>
+    </div>
+  </section>
+
+  <nav class="toc" id="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">もくじ</h2>
+    <ol>
+      <li><a href="#ch1">ふたつの川にはさまれたまち <span>幸区の土地のなりたち</span></a></li>
+      <li><a href="#ch2">お祭りずかん <span>幸区と、おとなりの神社８社</span></a></li>
+      <li><a href="#ch3">お祭りものがたり <span>ひとつずつ、くわしく</span></a></li>
+      <li><a href="#ch4">水の神さまと、火のまつり <span>カッパ・どんど焼き</span></a></li>
+      <li><a href="#ch5">100年前と今をくらべる <span>お祭りはどう変わった？</span></a></li>
+      <li><a href="#ch6">ポスターに使えるとっておき３つ <span>キャッチコピーつき</span></a></li>
+    </ol>
+    <p style="margin:.9rem 0 0;font-size:.85rem;color:var(--ink-2)">
+      このあとに <a href="#owarini">おわりに（自分で調べるには）</a>／<a href="#glossary">ことばのじてん</a>／<a href="#art">絵のつくりかた（おとなの方へ）</a> がつづきます。
+    </p>
+  </nav>
+
+</main>
+
+<!-- ============================================================
+     第一章
+     ============================================================ -->
+<section id="ch1">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">第一章</p>
+      <h2>ふたつの川にはさまれたまち</h2>
+      <p class="abstract">なぜ幸区にはお祭りが多いのか。その答えは、足もとの「土」と「水」にあります。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3>川が運んできた土の上に、まちがある</h3>
+    <p>
+      地図で幸区を見ると、北がわに多摩川、南西がわに鶴見川が流れています。
+      そして区の中は、びっくりするほど<b>たいら</b>です。加瀬山（夢見ヶ崎）のような小さな丘をのぞけば、ほとんど坂がありません。
+    </p>
+    <p>
+      これは<ruby>偶然<rt>ぐうぜん</rt></ruby>ではありません。長い長い年月のあいだに、川が上流から<b>細かい土やすなを運んできて、少しずつ積みかさねてできた土地</b>だからです。
+      こういう土地を、むずかしいことばで<ruby>沖積低地<rt>ちゅうせきていち</rt></ruby>といいます。
+    </p>
+
+    <figure class="fig" id="fig1">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 1</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>空から見た、ふたつの川にはさまれたまち</p>
+      </div>
+      <figcaption><b>図1</b>　空から見た幸区。上に多摩川、下に鶴見川。そのあいだの、たいらな土地に人が住んでいる。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：ふたつの川にはさまれた「たいらさ」を、ひと目でわからせる。</p>
+          <pre><code>[BASE STYLE] High aerial view at midday of a flat Japanese lowland district held between two rivers: a wide river running across the top of the frame and a narrower, winding river along the bottom-left. The land between them is completely flat, densely filled with low-rise houses, rail lines, factory blocks, and one small green wooded hill. Hazy blue distance.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <h3>めぐみと、こわさは、セットだった</h3>
+    <p>
+      川が運んできた土は、水をふくみやすく、作物がよく育ちます。だから昔の幸区には、見わたすかぎりの<b>田んぼ</b>が広がっていました。水にも<ruby>不自由<rt>ふじゆう</rt></ruby>しません。まさに、農業にぴったりの土地でした。
+    </p>
+    <p>
+      ところが、同じ理由で<b>洪水にはとても弱い</b>のです。たいらということは、水がにげる場所がないということ。
+      大雨がふるたびに多摩川はあふれ、田んぼは水につかりました。それどころか、洪水のたびに<b>川の流れる道すじ（流路）そのものが動いてしまう</b>ことさえありました。
+    </p>
+
+    <figure class="fig" id="fig2">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 2</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>むかしの洪水。水につかった田んぼ</p>
+      </div>
+      <figcaption><b>図2</b>　むかしの洪水のようす。田も家もしずみ、少し高い場所にある神社の屋根だけが水の上に出ている。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「たいらだから水がにげない」というこわさを見せる。※これは〈むかし〉のカットなのでセピア指定を足す。</p>
+          <pre><code>[BASE STYLE] [SEPIA/ARCHIVAL] A muddy brown river in flood spreading across flat rice paddies under a grey rainy sky. Only the tops of a few pine trees and the tiled roof of a small wooden shrine on slightly higher ground remain above the water. A few farmhouses stand half-submerged in the far distance. No people in the water.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <blockquote class="pull">
+      <p>神社が「少し高いところ」にあるのは、ぐうぜんではありません。</p>
+    </blockquote>
+
+    <p>
+      幸区の古い神社をたずねると、まわりよりほんの少しだけ土地が高い場所に建っていることに気づきます。
+      これは、洪水のときに<b>村人がにげこむ場所</b>でもあったからです。神社は、おいのりの場所であると同時に、いまでいう<ruby>避難所<rt>ひなんじょ</rt></ruby>——<b>防災のかなめ</b>でもあったのです。
+    </p>
+
+    <div class="note">
+      <p class="note-title">たんけんメモ｜「水の神さま」がなぜ多いのか</p>
+      <p>
+        今のように<ruby>堤防<rt>ていぼう</rt></ruby>やダムをつくる技術がなかった時代、人間には洪水を止める方法がありませんでした。
+        そこで人びとは、川の力を<b>神さまとしてうやまい、おいのりすること</b>で、なんとかわざわいをさけようとしました。
+        このあと出てくる<b>女躰大神の言いつたえ</b>も、<b>小倉神社のカッパのお祭り</b>も、もとをたどればこの「こわさ」から生まれています。
+      </p>
+    </div>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     第二章
+     ============================================================ -->
+<section id="ch2">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">第二章</p>
+      <h2>お祭りずかん</h2>
+      <p class="abstract">幸区の主な神社７社と、おとなりの川崎区にある大きな１社。ぜんぶで８社をまとめました。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p>
+      むかしの日本では、村ごとに「その村を守ってくれる神社」がありました。これを<ruby>鎮守<rt>ちんじゅ</rt></ruby>といいます。
+      幸区にある古い神社は、そのほとんどが<b>むかしの村の鎮守</b>でした。だから神社の名前をたどると、<b>むかしの村の場所</b>が見えてきます。
+    </p>
+
+    <figure class="fig" id="fig3">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 3</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>町を進むお神輿（みこし）の行列</p>
+      </div>
+      <figcaption><b>図3</b>　<ruby>例大祭<rt>れいたいさい</rt></ruby>の日。<ruby>法被<rt>はっぴ</rt></ruby>を着た人たちがお神輿をかついで町内をまわる（<ruby>渡御<rt>とぎょ</rt></ruby>）。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「渡御（とぎょ）」という言葉のイメージをつかませる。顔は写さない。</p>
+          <pre><code>[BASE STYLE] A Japanese summer festival procession in a narrow residential street: about twenty adults in dark indigo happi coats and white headbands shouldering an ornate gold-and-black portable shrine (mikoshi), seen from behind and slightly above. Paper lanterns strung between utility poles, low houses and a small shopping street on both sides, late afternoon light. No readable text on any sign or lantern.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <h3>神社カード</h3>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>女躰大神<rt>にょたいおおかみ</rt></ruby></h4>
+          <p class="where">幸町1-994／8月 第3土・日曜日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>伊邪那岐命<rt>いざなぎのみこと</rt></ruby>・<ruby>伊邪那美命<rt>いざなみのみこと</rt></ruby></dd>
+            <dt>はじまり</dt><dd><ruby>永禄<rt>えいろく</rt></ruby>年間（1558〜1570年）ごろ</dd>
+            <dt>ごりやく</dt><dd>女性を守る・<ruby>安産<rt>あんざん</rt></ruby>・<ruby>夫婦<rt>ふうふ</rt></ruby>なかよく</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　15の町内をまわるお神輿。<ruby>湯花式<rt>ゆばなしき</rt></ruby>という、にえたお湯を笹でまく神事。地元では「<ruby>大女様<rt>おおめさま</rt></ruby>」の愛称。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>塚越御嶽神社<rt>つかごしみたけじんじゃ</rt></ruby></h4>
+          <p class="where">塚越1／9月 第1土・日曜日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>日本武尊<rt>やまとたけるのみこと</rt></ruby></dd>
+            <dt>はじまり</dt><dd>はっきりしない（江戸時代の本に記録あり）</dd>
+            <dt>ごりやく</dt><dd>強くなる・まちの安全</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　「塚越」という地名のもとになった神社。土をもったとき、古い<ruby>刀剣<rt>とうけん</rt></ruby>や<ruby>板碑<rt>いたび</rt></ruby>が出てきたと伝わる。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>天照皇大神<rt>てんしょうこうたいじん</rt></ruby></h4>
+          <p class="where">南加瀬1-2-2／10月 第1日曜日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>天照大神<rt>あまてらすおおかみ</rt></ruby> ほか8柱</dd>
+            <dt>はじまり</dt><dd><ruby>元弘<rt>げんこう</rt></ruby>年間（1331〜1334年）</dd>
+            <dt>ごりやく</dt><dd><ruby>開運<rt>かいうん</rt></ruby>・勝負ごと</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　<ruby>加瀬台古墳群<rt>かせだいこふんぐん</rt></ruby>の上に建つ。<ruby>太田道灌<rt>おおたどうかん</rt></ruby>の「ツルの夢」の伝説。<ruby>冬至<rt>とうじ</rt></ruby>の日の「<ruby>星祭<rt>ほしまつり</rt></ruby>」。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>鹿島大神<rt>かしまおおかみ</rt></ruby></h4>
+          <p class="where">鹿島田684／10月 第2日曜日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>武甕槌命<rt>たけみかづちのみこと</rt></ruby></dd>
+            <dt>はじまり</dt><dd>鎌倉時代（<ruby>鹿島神宮<rt>かしまじんぐう</rt></ruby>から分けてもらった）</dd>
+            <dt>ごりやく</dt><dd><ruby>開拓<rt>かいたく</rt></ruby>・勝負運・水害よけ</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　「鹿島田」という地名の<ruby>発祥<rt>はっしょう</rt></ruby>の地。<ruby>昭和<rt>しょうわ</rt></ruby>2年に<ruby>操車場<rt>そうしゃじょう</rt></ruby>ができて引っこした。<ruby>万燈神輿<rt>まんとうみこし</rt></ruby>。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>古市場天満天神社<rt>ふるいちばてんまてんじんしゃ</rt></ruby></h4>
+          <p class="where">東古市場（下平間51）／9月 第4土・日曜日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>菅原道真公<rt>すがわらのみちざねこう</rt></ruby></dd>
+            <dt>はじまり</dt><dd>江戸時代</dd>
+            <dt>ごりやく</dt><dd>勉強ができるようになる・商売はんじょう</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　「古市場」という地名のもとになった<ruby>定期市<rt>ていきいち</rt></ruby>「<ruby>天神<rt>てんじん</rt></ruby>の市」。多摩川の流れが変わって、東京から神奈川になった土地。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>小倉神社<rt>おぐらじんじゃ</rt></ruby></h4>
+          <p class="where">小倉3-28-13／7月5日（小祭）・8月22〜23日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>素盞嗚尊<rt>すさのおのみこと</rt></ruby>・<ruby>誉田別命<rt>ほんだわけのみこと</rt></ruby></dd>
+            <dt>はじまり</dt><dd>鎌倉時代（板碑が出土）。昭和31年に2社を合わせた</dd>
+            <dt>ごりやく</dt><dd>病気よけ・水難よけ</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　カッパにキュウリをそなえる「<ruby>胡瓜祭<rt>きゅうりまつり</rt></ruby>」。鶴見川にお神輿が流された言いつたえ。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>小倉杉山大神<rt>おぐらすぎやまおおかみ</rt></ruby></h4>
+          <p class="where">小倉277／8月（もとは旧10月18日）</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>五十猛命<rt>いそたけるのみこと</rt></ruby>・<ruby>素戔嗚尊<rt>すさのおのみこと</rt></ruby></dd>
+            <dt>はじまり</dt><dd><ruby>飛鳥<rt>あすか</rt></ruby>時代と伝わる（樹齢1000年ともいわれる松）</dd>
+            <dt>ごりやく</dt><dd>土地を守る・作物がよく実る</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　小倉村ぜんたいの鎮守。にえたお湯を笹でまきちらす「<ruby>湯立<rt>ゆだて</rt></ruby>の式」。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h4><ruby>稲毛神社<rt>いなげじんじゃ</rt></ruby>（川崎区）</h4>
+          <p class="where">宮本町9-1／8月 第1金・土・日曜日</p>
+        </div>
+        <div class="card-body">
+          <dl>
+            <dt>神さま</dt><dd><ruby>武甕槌神<rt>たけみかづちのかみ</rt></ruby> ほか</dd>
+            <dt>はじまり</dt><dd>とても古い（<ruby>景行<rt>けいこう</rt></ruby>・<ruby>欽明<rt>きんめい</rt></ruby>天皇のころと伝わる）</dd>
+            <dt>ごりやく</dt><dd>勝負運・なかよく</dd>
+          </dl>
+          <p class="pick"><b>見どころ</b>　旧<ruby>東海道<rt>とうかいどう</rt></ruby>・川崎宿の鎮守。「東の<ruby>祇園<rt>ぎおん</rt></ruby>」とよばれた<ruby>川崎山王祭<rt>かわさきさんのうまつり</rt></ruby>。男女2基のお神輿。</p>
+        </div>
+      </article>
+
+    </div>
+
+    <h3>ひとめで見る一覧表</h3>
+    <p>横にスクロールすると、ぜんぶ見られます。</p>
+
+    <div class="scroller">
+      <table>
+        <caption class="visually-hidden" style="position:absolute;left:-9999px">幸区と周辺の神社の例大祭一覧</caption>
+        <thead>
+          <tr>
+            <th scope="col">神社名</th>
+            <th scope="col">場所</th>
+            <th scope="col">時期</th>
+            <th scope="col">これが名物</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>女躰大神</td><td>幸町1-994</td><td class="num">8月 第3土・日</td><td>15町内の神輿／湯花式／千代紙守り</td></tr>
+          <tr><td>塚越御嶽神社</td><td>塚越1</td><td class="num">9月 第1土・日</td><td>古墳の上の社／出土した刀剣と板碑</td></tr>
+          <tr><td>天照皇大神</td><td>南加瀬1-2-2</td><td class="num">10月 第1日</td><td>夢見ヶ崎の伝説／冬至の星祭</td></tr>
+          <tr><td>鹿島大神</td><td>鹿島田684</td><td class="num">10月 第2日</td><td>大唐破風の大神輿／宵宮の万燈神輿</td></tr>
+          <tr><td>古市場天満天神社</td><td>東古市場</td><td class="num">9月 第4土・日</td><td>合同神輿と子ども山車／天神の市（12/25）</td></tr>
+          <tr><td>小倉神社</td><td>小倉3-28-13</td><td class="num">7/5・8/22〜23</td><td>胡瓜祭（カッパにキュウリ）</td></tr>
+          <tr><td>小倉杉山大神</td><td>小倉277</td><td class="num">8月</td><td>湯立の式</td></tr>
+          <tr><td>稲毛神社</td><td>川崎区宮本町</td><td class="num">8月 第1金・土・日</td><td>孔雀と玉の２基／宮座式（産湯の秘儀）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note caution">
+      <p class="note-title">⚠ お祭りの日にちは、年によって変わります</p>
+      <p>
+        ここに書いた日にちは「だいたいの目安」です。天気や地いきの都合で変わることもあります。
+        じっさいに見に行くときは、<b>神社の掲示板</b>や<b>町内会のポスター</b>で、その年の日にちをたしかめてください。
+      </p>
+    </div>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     第三章
+     ============================================================ -->
+<section id="ch3">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">第三章</p>
+      <h2>お祭りものがたり</h2>
+      <p class="abstract">ひとつひとつの神社に、その土地でしか生まれなかった物語があります。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 1 女躰大神 -->
+    <h3>① 女躰大神（幸町）<br>——村を救った女の人と、ニコニコ松</h3>
+    <p>
+      幸町小学校のすぐ<b>東どなり</b>にあるのが、女躰大神です。地元の人は親しみをこめて「<b>大女様（おおめさま）</b>」とよびます。
+    </p>
+    <p>
+      むかしむかし、今から450年ほど前の<ruby>戦国<rt>せんごく</rt></ruby>時代のこと。
+      多摩川の向こうがわ（今の東京都大田区あたり）から、農民たちが川をわたってこの土地にやってきて、田畑をひらきました。
+      多摩川の南がわなので「<b>南河原（みなみがわら）</b>」という名前がつきました。
+    </p>
+    <p>
+      ところが、この土地は洪水だらけでした。大水が出るたびに川の流れが変わり、せっかく作った田んぼが水につかります。
+      <b>「もう、この村はおしまいかもしれない」</b>——そんな<ruby>危機<rt>きき</rt></ruby>に、村は何度もおそわれました。
+    </p>
+
+    <figure class="fig" id="fig4">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 4</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>川ぞいの神社と、大きな松の木</p>
+      </div>
+      <figcaption><b>図4</b>　川ぞいに立つ小さなお社と、大きな松。この松が「ニコニコ松」とよばれていた。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「ニコニコ松の下のほこら」という、はじまりの場面。</p>
+          <pre><code>[BASE STYLE] A small wooden Shinto shrine hall with a mossy tiled roof standing on a low grassy embankment beside a wide calm river. One very large old black pine tree with a broad twisting crown rises beside it, branches spreading over the roof. Morning mist on the water, soft light, no people.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      そのとき、ひとりの<b>強い心を持った女の人</b>が立ちあがりました。
+      村のみんなを助けるために、うずまく多摩川の流れの中へ、みずから身を投げたと伝えられています。
+    </p>
+    <p>
+      その後、ふしぎと水害はおさまりました。
+      村の人たちは、その人のゆうきに<ruby>感謝<rt>かんしゃ</rt></ruby>し、多摩川のほとりにあった「<b>ニコニコ松</b>」とよばれる大きな松の木の下に、小さなお<ruby>祠<rt>ほこら</rt></ruby>を建てて、まつりました。これが女躰大神のはじまりです。
+    </p>
+    <p>
+      いま、この神社の神さまは<b>伊邪那岐命と伊邪那美命</b>という<ruby>夫婦<rt>ふうふ</rt></ruby>の神さまです。
+      そのため、女の人を守り、赤ちゃんが無事に生まれるようにいのる神社として、たくさんの人がおまいりに来ます。
+    </p>
+
+    <figure class="fig" id="fig5">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 5</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>湯花式（ゆばなしき）。大きな釜と笹の葉</p>
+      </div>
+      <figcaption><b>図5</b>　<ruby>湯花式<rt>ゆばなしき</rt></ruby>。にえたぎるお湯を笹の葉でバサッとまいて、わるいものを<ruby>祓<rt>はら</rt></ruby>う。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：湯花式・湯立の式のインパクト。しぶきと湯気が主役。</p>
+          <pre><code>[BASE STYLE] A large iron cauldron of boiling water set over a wood fire in a shrine courtyard, thick white steam rising. A Shinto priest in white robes, seen from the side and behind, swings a bundle of green bamboo grass through the cauldron, flinging an arc of hot droplets into the air. Shimenawa rope and paper streamers frame the scene. Fast shutter freezing the water droplets.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <div class="note">
+      <p class="note-title">たんけんメモ｜お祭りの日が「10月」から「8月」になったわけ</p>
+      <p>
+        女躰大神のお祭りは、もとは<b>旧暦の10月18日・19日</b>という決まった日にやっていました。秋の<ruby>収穫<rt>しゅうかく</rt></ruby>を感謝するお祭りだったからです。
+        いまは<b>8月の第3土曜・日曜</b>。<ruby>夏休<rt>なつやす</rt></ruby>み中の週末なら、子どもも大人も参加しやすいからです。
+        <b>お祭りの日にちは、その時代の人の暮らしに合わせて変わっていく</b>——これは第五章でくわしく見ます。
+      </p>
+    </div>
+
+    <!-- 2 天照皇大神 -->
+    <h3>② 天照皇大神（南加瀬）<br>——ツルの夢と「夢見ヶ崎」</h3>
+    <p>
+      南加瀬にある<b>加瀬山</b>は、たいらな幸区の中で数少ない丘です。この丘の上に、天照皇大神があります。
+      じつはこの丘、<b>加瀬台古墳群</b>という古いお墓のあつまりの上。ということは、<b>1000年以上も前から、ここが「特別な場所」だと思われていた</b>ということです。
+    </p>
+    <p>
+      この神社には、とても有名な言いつたえがあります。
+    </p>
+    <p>
+      室町時代の武将・<b>太田道灌</b>が、「お城をどこに建てようか」となやんでいたとき、この丘にこもって夜をすごしました。
+      すると夢の中で、<ruby>丹頂鶴<rt>たんちょうづる</rt></ruby>が<b>北東の空へ</b>まいあがっていくのが見えたのです。
+    </p>
+
+    <figure class="fig" id="fig6">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 6</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>丘の上の夜あけ。空へまいあがるツル</p>
+      </div>
+      <figcaption><b>図6</b>　太田道灌が夢に見たツル。ツルが飛んでいった方角に、のちの江戸城が建てられた。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「夢見ヶ崎」という地名の由来。夢の場面なので、光をやわらかく。</p>
+          <pre><code>[BASE STYLE] Dawn over a small wooded hill. A single red-crowned crane with wide white wings rises into a pale gold and lavender sky, seen from below through the silhouettes of pine branches. Low mist covers the flat land beyond the hill. Dreamlike soft light, long lens, the bird small but sharp in the upper third of the frame.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      「これは<ruby>吉兆<rt>きっちょう</rt></ruby>（いいことが起こるしるし）だ！」
+      そう考えた道灌は、ツルが飛んでいった<b>千代田</b>の地に、お城を建てることを決めました。それが、のちの<b>江戸城</b>——今の<b>皇居</b>です。
+    </p>
+    <p>
+      この「夢のおつげ」の話から、この丘は「<b>夢見ヶ崎（ゆめみがさき）</b>」とよばれるようになりました。
+      戦国時代には、小田原の<ruby>北条氏<rt>ほうじょうし</rt></ruby>もこの神社をたいせつにし、りっぱな社殿を建てたと伝わります。
+    </p>
+
+    <figure class="fig" id="fig7">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 7</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>星祭（ほしまつり）。冬至の夜のあかり</p>
+      </div>
+      <figcaption><b>図7</b>　<ruby>冬至<rt>とうじ</rt></ruby>の夜におこなわれる「星祭」。一年でいちばん夜が長い日に、健康をいのる。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「星祭」の静けさ。夏のお祭りのにぎやかさとの対比をつくる。</p>
+          <pre><code>[BASE STYLE] A quiet winter-solstice night rite at a small hilltop shrine. Rows of small oil lamps and white candles glow along the stone approach path; bare tree branches and a clear starry sky above. A few people stand far back in the shadows, unrecognisable. Long exposure, cold blue night balanced against warm candlelight, no flash.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <!-- 3 鹿島大神 -->
+    <h3>③ 鹿島大神（鹿島田）<br>——地名のはじまりと、鉄道での引っこし</h3>
+    <p>
+      鎌倉時代、この土地をひらこうとやってきた農民たちが、はるか<ruby>茨城県<rt>いばらきけん</rt></ruby>の<b>鹿島神宮</b>から神さまを分けてもらって建てたのが、鹿島大神です。
+    </p>
+    <p>
+      ひらいた田んぼは、神社におさめられました。すると<ruby>税<rt>ぜい</rt></ruby>が軽くなり、しかも神さまが守ってくれる——一石二鳥だったのです。
+      こうしてできた田んぼが「<b>鹿島の田んぼ</b>」＝「<b>鹿島田</b>」とよばれるようになりました。<b>これが今の地名の由来です。</b>
+    </p>
+    <p>
+      1286年の古い文書にも「<ruby>武蔵国<rt>むさしのくに</rt></ruby>鹿島田<ruby>郷<rt>ごう</rt></ruby>」という名前が出てきます。<b>700年以上前から、この地名は使われている</b>のです。
+    </p>
+
+    <div class="note">
+      <p class="note-title">たんけんメモ｜地名は「むかしの記録」そのもの</p>
+      <p>
+        <b>鹿島田</b>＝鹿島神社の田んぼ。<b>古市場</b>＝古くから市（いち）が立った場所。<b>塚越</b>＝<ruby>塚<rt>つか</rt></ruby>（古墳）をこえたところ。
+        <b>南河原</b>＝多摩川の南の<ruby>河原<rt>かわら</rt></ruby>。<b>小向</b>＝……？
+        地名を調べると、その土地が<b>むかし何だったか</b>がわかります。自分の家のまわりの地名も、ぜひ調べてみてください。
+      </p>
+    </div>
+
+    <p>
+      ところが<b>昭和2年（1927年）</b>、大きな出来事が起こります。
+      国鉄が<b>新鶴見操車場</b>という、とてつもなく広い貨物列車の基地をつくることになったのです。
+      そして、その予定地のど真ん中に——鹿島大神がありました。
+    </p>
+    <p>
+      神社は<b>引っこし</b>をすることになりました。今、鹿島大神が建っているのは、そのときに移った場所です。
+    </p>
+
+    <figure class="fig" id="fig8">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 8</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>広い操車場と、はしに残る小さな神社</p>
+      </div>
+      <figcaption><b>図8</b>　昭和のはじめ、田んぼが広大な貨物操車場に変わっていくようす。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：近代化とお祭りの場所が、ぶつかった瞬間。※〈むかし〉のカット。</p>
+          <pre><code>[BASE STYLE] [SEPIA/ARCHIVAL] A vast railway freight marshalling yard under construction on flat farmland: dozens of parallel tracks, steam locomotives and lines of wooden freight wagons, telegraph poles, workers small in the distance. At the far edge of the yard, a tiny wooden shrine and its grove of trees stand isolated against the rails. Wide flat horizon, overcast sky.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      いまの例大祭では、<b>昭和61年</b>に浅草の名人がつくった、大きな<ruby>唐破風<rt>からはふ</rt></ruby>屋根のお神輿がまちをまわります。
+      前の日の夜（<ruby>宵宮<rt>よいみや</rt></ruby>）には、たくさんの明かりをつけた<b>万燈神輿</b>が出ます。
+      まちが大きく変わっても、人と人のつながりは消えなかった——その<ruby>証<rt>あかし</rt></ruby>です。
+    </p>
+
+    <figure class="fig" id="fig9">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 9</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>万燈神輿（まんとうみこし）。夜に光るお神輿</p>
+      </div>
+      <figcaption><b>図9</b>　<ruby>宵宮<rt>よいみや</rt></ruby>の万燈神輿。夜の町に、あたたかい光がゆれながら進んでいく。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：万燈神輿の光。この本でいちばん「きれい」なカットにする。</p>
+          <pre><code>[BASE STYLE] Night. A portable shrine covered in many small glowing paper lanterns is carried down a dark residential street, its warm light reflecting on the asphalt and on the faces of the buildings. Shot from a distance with a slight motion blur in the lanterns; the carriers are silhouettes, no recognisable faces. Deep blue night sky above.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <!-- 4 古市場天満天神社 -->
+    <h3>④ 古市場天満天神社（東古市場）<br>——川が動いて、東京から神奈川になった土地</h3>
+    <p>
+      この神社は、勉強の神さま<b>菅原道真</b>をまつっています。そして「古市場」という地名の生まれた場所でもあります。
+    </p>
+    <p>
+      おどろく話があります。
+      <b>戦国時代のおわりごろまで、この場所は多摩川の「北がわ」にありました。</b>
+      つまり、<ruby>武蔵国<rt>むさしのくに</rt></ruby>荏原郡——いまの<b>東京都がわ</b>と、陸つづきだったのです。
+    </p>
+    <p>
+      ところが、大洪水で多摩川の流れが動きました。
+      川が「南から北へ」ずれた結果、この土地は<b>川の南がわ</b>——つまり<b>神奈川県がわ</b>に取りのこされてしまったのです。
+    </p>
+
+    <blockquote class="pull">
+      <p>まちが引っこしたのではなく、<br>川のほうが引っこした。</p>
+    </blockquote>
+
+    <p>
+      江戸時代、この神社の<ruby>境内<rt>けいだい</rt></ruby>では、毎年<b>7月10日と12月25日</b>に「<b>天神の市</b>」という大きな市が開かれました。
+      近くの村から人が集まり、野菜や道具、お正月のかざりを買っていきました。
+      この市があったから「<b>古（ふるく）から市（いち）が立つ場（ば）</b>」＝<b>古市場</b>という村の名前がついたのです。
+    </p>
+
+    <figure class="fig" id="fig10">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 10</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>江戸時代の「天神の市」のにぎわい</p>
+      </div>
+      <figcaption><b>図10</b>　境内でひらかれた「天神の市」。年の暮れには、お正月のかざりを買う人でごったがえした。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「市（いち）」＝むかしのショッピングモール、という感覚を伝える。※〈むかし〉のカット。</p>
+          <pre><code>[BASE STYLE] [SEPIA/ARCHIVAL] A crowded open-air market inside a shrine precinct in old Japan, late December: rows of straw mats and simple wooden stalls piled with New Year pine decorations, straw ropes, vegetables and daily goods. Villagers in work kimono and straw hats browsing, seen mostly from behind. Bare winter trees and a torii gate in the background. No readable signage.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      その後、明治から大正にかけて多摩川の<ruby>改修<rt>かいしゅう</rt></ruby>工事がおこなわれ、<ruby>河川敷<rt>かせんじき</rt></ruby>の中に入ってしまった神社は引っこしを<ruby>余儀<rt>よぎ</rt></ruby>なくされます。
+      <b>大正3年（1914年）</b>を最後に、あんなににぎわった「天神の市」は、いったん<ruby>途絶<rt>とだ</rt></ruby>えてしまいました。
+    </p>
+    <p>
+      さらに<b>昭和16年（1941年）</b>、こんどは<b>東芝の工場が大きくなる</b>ため、神社はもう一度引っこしました。今の場所は、そのときのものです。
+      いまの例大祭では、かしまだ駅前通商店街などといっしょに、お神輿と子ども山車が合同でまちをまわります。
+    </p>
+
+    <!-- 5 小倉 -->
+    <h3>⑤ 小倉神社・小倉杉山大神（小倉）<br>——カッパのキュウリと、流されたお神輿</h3>
+    <p>
+      幸区小倉には、ほかではあまり聞かない、めずらしい行事と言いつたえがあります。
+    </p>
+
+    <h4>キュウリをそなえる「胡瓜祭」</h4>
+    <p>
+      小倉神社では、毎年<b>7月5日</b>の小さなお祭りで「<b>胡瓜祭（きゅうりまつり）</b>」がおこなわれます。
+    </p>
+    <p>
+      むかし、小倉の西がわにあった<b>八雲神社</b>には、水害をおこす<b>水の神さま＝カッパ</b>がまつられていました。
+      そこで村人は、<b>カッパの大こうぶつであるキュウリ</b>をおそなえして、
+      「どうか水害から村を守ってください」「病気がはやりませんように」とおいのりしたのです。
+    </p>
+
+    <figure class="fig" id="fig11">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 11</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>神さまにそなえられたキュウリ</p>
+      </div>
+      <figcaption><b>図11</b>　三方（さんぼう）の上にきちんと並べられたキュウリ。お祭りのあとは参拝者に配られる。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「キュウリをおそなえする」というへんてこさを、まじめに美しく撮る。</p>
+          <pre><code>[BASE STYLE] Close-up still life on a shrine offering table: fresh green cucumbers with their stems still on, arranged in a neat row on a plain white wooden offering stand, beside a small dish of salt and a sakaki branch. Dim wooden shrine interior behind, soft light from one side, shallow depth of field. Quiet and reverent, not comical.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      おもしろいのは、ここから先です。
+      むかしの<ruby>氏子<rt>うじこ</rt></ruby>（その神社を支える地いきの人たち）は、
+      <b>このお祭りが終わるまで、その年にとれたキュウリを絶対に食べなかった</b>といいます。
+      神さまより先に食べるなんて、とんでもない——そういうきびしい決まりごと（<ruby>禁忌<rt>きんき</rt></ruby>）があったのです。
+    </p>
+    <p>
+      いまでも、神さまにおそなえしたキュウリは、おまいりに来た人に配られています。
+    </p>
+
+    <figure class="fig" id="fig12">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 12</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>木彫りのカッパの像</p>
+      </div>
+      <figcaption><b>図12</b>　水の神さま、カッパ。川のこわさを「すがたのあるもの」にした、日本人の想像力。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：写真風で統一するため、カッパは<b>木彫りの像</b>として撮る。アニメ絵にしない。</p>
+          <pre><code>[BASE STYLE] A weathered wooden folk carving of a kappa (Japanese river spirit) about 40cm tall, standing on a mossy stone base beside a riverbank path: beaked face, shell on its back, a shallow dish on top of its head holding rainwater. Old cracked wood, lichen, a single cucumber placed at its feet as an offering. Overcast daylight, documentary close-up.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <h4>鶴見川に流されたお神輿</h4>
+    <p>
+      小倉の八雲神社には、こんな言いつたえもあります。
+    </p>
+    <p>
+      むかし、お祭りの前に<b>鶴見川でお神輿を洗い清めていた</b>ところ、うっかり手をすべらせてしまい、お神輿が<b>どんぶらこと流されてしまった</b>のです。
+      お神輿ははるか下流、いまの<b>横浜市鶴見区</b>まで流れつき、<b>鶴見神社</b>の人たちに助けあげられました。
+    </p>
+    <p>
+      これがきっかけとなって、ふたつの神社は<b>おたがいのお祭りに代表を招待し合う</b>ようになったといいます。
+      失敗から、100年をこえる<ruby>友情<rt>ゆうじょう</rt></ruby>が生まれたのです。
+    </p>
+
+    <figure class="fig" id="fig13">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 13</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>川を流れていくお神輿</p>
+      </div>
+      <figcaption><b>図13</b>　流されたお神輿。この「失敗」が、ふたつのまちを結びつけた。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：物語のクライマックス。悲しくなりすぎず、ふしぎな感じに。※〈むかし〉のカット。</p>
+          <pre><code>[BASE STYLE] [SEPIA/ARCHIVAL] A small ornate portable shrine drifting away down the middle of a wide brown river, tilted slightly, catching the light. On the far bank, tiny figures of villagers stand watching with their arms raised. Reeds in the foreground, flat farmland and a low wooded ridge in the distance. Wide shot, the shrine small in the frame.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <h4>にえたお湯をまく「湯立の式」</h4>
+    <p>
+      いっぽう、小倉村ぜんたいの鎮守である<b>小倉杉山大神</b>は、<b>飛鳥時代</b>——今から1300年以上も前——にさかのぼる歴史があると伝えられています。
+      ここでは、大きな釜でにえたぎらせたお湯を、笹の葉でバサッとまきちらして、けがれを祓う「<b>湯立の式</b>」が、いまも続いています。
+    </p>
+    <p>
+      女躰大神の「湯花式」と、よく似ていますね。<b>幸区には、火と湯でお清めをする神事が受けつがれている</b>のです。
+    </p>
+
+    <!-- 6 塚越・戸手 -->
+    <h3>⑥ 塚越御嶽神社・戸手神明大神<br>——地面の下から出てきた歴史</h3>
+    <p>
+      塚越御嶽神社は、むかしの<b>塚越村</b>の鎮守です。
+      神社を建てるとき、近くにあった<ruby>円墳<rt>えんぷん</rt></ruby>（丸い形の古墳）の土をもって<ruby>盛土<rt>もりど</rt></ruby>に使ったところ、土の中から<b>古い刀剣</b>や、南北朝時代の<b>板碑</b>（供養のための石のいた）が出てきたと伝わります。
+    </p>
+    <p>
+      この「<ruby>塚<rt>つか</rt></ruby>（古墳）」が、そのまま<b>「塚越」という地名</b>になりました。
+    </p>
+
+    <figure class="fig" id="fig14">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 14</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>土の中から出てきた刀と、石の板碑</p>
+      </div>
+      <figcaption><b>図14</b>　古墳の土から出土したと伝わる刀剣と板碑。足もとの土は、そのまま歴史の本になっている。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「地面の下に歴史がねむっている」という実感。博物館の展示風に。</p>
+          <pre><code>[BASE STYLE] Museum-style documentary photograph of excavated artifacts laid on a neutral grey cloth: a heavily corroded iron sword blade, and a tall thin slate memorial tablet carved with a weathered Sanskrit seed-character and faint incised lines. Soft even studio light from above, dark background, fine texture of rust and stone clearly visible. No labels, no text.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      おなじく<b>戸手神明大神</b>も、むかしの<b>戸手村</b>の鎮守で、江戸時代の本『<ruby>新編武蔵風土記稿<rt>しんぺんむさしふどきこう</rt></ruby>』にも記録があります。
+    </p>
+    <p>
+      こうした神社は、みんな<b>あふれた水がとどきにくい、ほんの少し高い場所</b>に建てられています。
+      神社は「村のしるし」であると同時に、「いざというときの<ruby>拠点<rt>きょてん</rt></ruby>」でもあったのです。
+    </p>
+
+    <!-- 7 稲毛神社 -->
+    <h3>⑦ 稲毛神社（おとなり・川崎区）<br>——「東の祇園」と、神さまの結婚式</h3>
+    <p>
+      幸区のおとなり、川崎駅の東口のあたりは、江戸時代には<b>東海道の川崎宿</b>という<ruby>宿場町<rt>しゅくばまち</rt></ruby>でした。
+      そのまちの鎮守が<b>稲毛神社</b>です。むかしは「<ruby>河崎山王社<rt>かわさきさんのうしゃ</rt></ruby>」とよばれていました。
+    </p>
+    <p>
+      ここのお祭り「<b>川崎山王祭</b>」は、あまりにも大きく、にぎやかだったので、江戸時代には<b>「東の祇園」</b>——つまり<b>「関東の京都・祇園祭」</b>とまでよばれました。
+    </p>
+    <p>
+      いちばんの特徴は、<b>お神輿が2基</b>あることです。
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th scope="col">お神輿の名前</th><th scope="col">どっち</th><th scope="col">意味</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><ruby>孔雀<rt>くじゃく</rt></ruby></td><td>男の神さま</td><td rowspan="2" style="vertical-align:middle">2基がいっしょに進むことで、<b>神さまの結婚 → ご<ruby>懐妊<rt>かいにん</rt></ruby> → 御子神のたんじょう</b>という、いのちの物語を演じている</td></tr>
+          <tr><td><ruby>玉<rt>たま</rt></ruby></td><td>女の神さま</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      2基のお神輿が<ruby>御旅所<rt>おたびしょ</rt></ruby>である「<ruby>姥<rt>うば</rt></ruby>が森<ruby>弁財天<rt>べんざいてん</rt></ruby>」に着くと、わき出るご<ruby>神水<rt>しんすい</rt></ruby>をお神輿にかけそそぐ「<b>宮座式（みやざしき）</b>」がおこなわれます。
+      これは、生まれたばかりの<ruby>御子神<rt>みこがみ</rt></ruby>に「<b>産湯（うぶゆ）</b>」——赤ちゃんが生まれてはじめて入るお風呂——を使わせる、という意味の<ruby>秘儀<rt>ひぎ</rt></ruby>だとされています。
+    </p>
+    <p>
+      この宮座式は、<b>神奈川県の選択無形民俗文化財</b>になっています。
+    </p>
+
+    <figure class="fig" id="fig15">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 15</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>孔雀と玉。２基のお神輿がならぶ</p>
+      </div>
+      <figcaption><b>図15</b>　男神輿「孔雀」と女神輿「玉」。２基がならんで進むことに、意味がある。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：「2基あることに意味がある」と伝えるため、必ず2基を1枚におさめる。</p>
+          <pre><code>[BASE STYLE] Two large ornate black-lacquer-and-gold portable shrines standing side by side on trestles in a shrine forecourt before the procession begins. One is crowned with a phoenix-like bird ornament, the other with a round jewel ornament. Morning light through tall trees, ropes and white paper streamers, a few people in happi coats in the background out of focus.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     第四章
+     ============================================================ -->
+<section id="ch4">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">第四章</p>
+      <h2>水の神さまと、火のまつり</h2>
+      <p class="abstract">幸区の行事をならべると、「水」と「火」というふたつのキーワードが見えてきます。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3>水：こわいものを、神さまにする</h3>
+    <p>
+      第一章でみたとおり、幸区の歴史は<b>多摩川のめぐみと、洪水のこわさ</b>の両方にはさまれてきました。
+    </p>
+    <p>
+      いまなら、コンクリートの堤防を建て、ダムで水量を調節できます。でも、むかしの人にはそれができませんでした。
+      だから人びとは、自然の力を<b>神さまとしてうやまい、おいのりする</b>ことで、なんとかわざわいをさけようとしたのです。
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th scope="col">行事・言いつたえ</th><th scope="col">場所</th><th scope="col">水へのおそれが、どう形になったか</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>女性の<ruby>入水<rt>じゅすい</rt></ruby>伝説</td><td>女躰大神</td><td>人が身をささげることで、川の怒りをしずめた、という物語</td></tr>
+          <tr><td>胡瓜祭</td><td>小倉神社（もと八雲神社）</td><td>カッパという「すがた」をあたえ、こうぶつをそなえて<ruby>機嫌<rt>きげん</rt></ruby>をとる</td></tr>
+          <tr><td>神輿の漂流伝説</td><td>小倉 → 鶴見神社</td><td>川に運ばれることを、わざわいではなく「ご<ruby>縁<rt>えん</rt></ruby>」と読みかえた</td></tr>
+          <tr><td>高い場所に社を建てる</td><td>幸区の古い神社ぜんぶ</td><td>おいのりだけでなく、実際の<b>避難場所</b>として役立てた</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-title">たんけんメモ｜「アニミズム」ということば</p>
+      <p>
+        山・川・木・岩など、しぜんのものすべてに<ruby>魂<rt>たましい</rt></ruby>や神さまが宿っている、という考え方を<b>アニミズム</b>といいます。
+        カッパにキュウリをそなえるのも、川に手を合わせるのも、この考え方から生まれています。
+        <b>「こわいものに名前をつけて、つきあい方を決める」</b>——これは、人間がむかしから使ってきた、かしこい方法でもありました。
+      </p>
+    </div>
+
+    <h3>火：どんど焼きと、多摩川の河川敷</h3>
+    <p>
+      1月14日から18日ごろ、<ruby>小正月<rt>こしょうがつ</rt></ruby>とよばれる時期に、多摩川の河川敷（古市場、小向、丸子橋のあたりなど）で「<b>どんど焼き</b>」がおこなわれます。
+      「せいの神」「おんべ焼き」など、地いきによって呼び名がちがいます。
+    </p>
+    <p>
+      お正月にかざった松かざりやしめなわを集めて、大きく燃やします。
+      そして、その<ruby>聖<rt>せい</rt></ruby>なる火で焼いた<ruby>団子<rt>だんご</rt></ruby>やおもちを食べると、<b>一年間、病気をしない</b>といわれています。
+    </p>
+
+    <figure class="fig" id="fig16">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 16</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>河川敷のどんど焼き。高くもえあがる火</p>
+      </div>
+      <figcaption><b>図16</b>　多摩川の河川敷でおこなわれるどんど焼き。冬の空に、火の粉がまいあがる。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：この本でいちばん「熱い」カット。第一章の水のカットと対になる。</p>
+          <pre><code>[BASE STYLE] A tall conical bonfire of bamboo poles, pine New Year decorations and straw burning fiercely on a wide dry-grass riverbed in mid-January, orange sparks streaming into a cold pale blue morning sky. A ring of local residents in winter coats stands well back, seen from behind, some holding long bamboo sticks with rice dumplings. Bare trees and a distant bridge on the horizon.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <p>
+      じつは、この行事の<b>場所</b>にも歴史があります。
+    </p>
+    <p>
+      むかしは、村の中の<b>農地（田んぼや畑）</b>で、ふつうにどんど焼きをやっていました。まわりに燃えるものがなかったからです。
+      ところが、まちに家がぎっしり建つようになると、<b>火を使うことがきびしく制限される</b>ようになりました。
+    </p>
+    <p>
+      そこで人びとが選んだのが、<b>広くて、まわりに家のない多摩川の河川敷</b>だったのです。
+    </p>
+
+    <blockquote class="pull">
+      <p>まちが変わっても、行事をやめない。<br>やる場所のほうを、変える。</p>
+    </blockquote>
+
+    <p>
+      「川がこわいから神社を高いところに建てた」人たちの子孫が、こんどは「まちが変わったから河川敷でどんど焼きをやる」。
+      <b>やり方を変えながら続ける</b>というのが、この地いきのやり方なのかもしれません。
+    </p>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     第五章
+     ============================================================ -->
+<section id="ch5">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">第五章</p>
+      <h2>100年前と今をくらべる</h2>
+      <p class="abstract">幸町小学校ができた昭和2年（1927年）ごろと、いま。お祭りは、どこが変わったでしょう。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3>まちのすがたが、２回変わった</h3>
+    <p>
+      大正から昭和のはじめにかけて、幸区は<b>ものすごい速さ</b>で変わりました。
+      それまで田んぼや<b>小向梅林</b>のような農地が広がっていた場所に、<b>東京芝浦電気（いまの東芝）</b>をはじめとする大きな工場がつぎつぎと建ち、<b>新鶴見操車場</b>ができました。日本でも有数の<ruby>工業地帯<rt>こうぎょうちたい</rt></ruby>になったのです。
+    </p>
+    <p>
+      そして戦後、さらにもう一度変わります。
+      <ruby>高度経済成長<rt>こうどけいざいせいちょう</rt></ruby>と、近ごろの駅前の<ruby>再開発<rt>さいかいはつ</rt></ruby>——ラゾーナ川崎プラザや、鹿島田駅のまわりの高いマンション。
+      いま幸区に住んでいる人の多くは、<b>マンションやアパートに住む、新しく引っこしてきた人たち</b>です。
+    </p>
+
+    <figure class="fig" id="fig17">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 17</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>田んぼ → 工場 → 高いマンション</p>
+      </div>
+      <figcaption><b>図17</b>　同じ場所の、100年のうつりかわり。田んぼだったところに工場が建ち、いまはマンションが建つ。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：100年の変化を1枚で見せる。※3コマの横ならびで指示する。</p>
+          <pre><code>[BASE STYLE] A single wide image divided into three equal vertical panels showing the same flat Japanese riverside location in three eras, same camera position and same horizon line in all three. Left panel: 1920s rice paddies with farmhouses and a shrine grove, sepia tone. Centre panel: 1950s factory buildings with tall chimneys and freight rail tracks, muted colour. Right panel: present day, high-rise apartment towers and a station plaza, full colour. No text or captions between the panels.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <h3>くらべてみよう：４つの見方</h3>
+    <p>
+      まちが変われば、お祭りも変わります。<b>何が、なぜ変わったのか</b>を表にまとめました。
+      ポスターを作るなら、この表は<b>そのまま使える</b>はずです。
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">くらべる点</th>
+            <th scope="col">100年前<br><span style="font-weight:400">（大正おわり〜昭和はじめ）</span></th>
+            <th scope="col">いま<br><span style="font-weight:400">（平成〜令和）</span></th>
+            <th scope="col">なぜ変わった？</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>日にち</td>
+            <td>旧暦の決まった日<br><span class="num">（例：10月18・19日）</span></td>
+            <td>土曜・日曜に開く<br><span class="num">（例：8月第3土・日）</span></td>
+            <td>農業中心のくらしから、会社づとめ・学校の休みに合わせるようになった</td>
+          </tr>
+          <tr>
+            <td>おいのりの中身</td>
+            <td><ruby>五穀豊穣<rt>ごこくほうじょう</rt></ruby>・<ruby>治水<rt>ちすい</rt></ruby>安全・病気よけ</td>
+            <td>家内安全・地いきの<ruby>防犯<rt>ぼうはん</rt></ruby>・住民どうしのなかよし</td>
+            <td>田んぼがなくなり、工場やマンションのまちになったので、心配ごとが変わった</td>
+          </tr>
+          <tr>
+            <td>だれが運営する？</td>
+            <td>古い家・農家の男性が中心<br>（<ruby>宮座<rt>みやざ</rt></ruby>・<ruby>頭屋<rt>とうや</rt></ruby>という制度）</td>
+            <td>町内会・自治会・子ども会・<ruby>睦会<rt>むつみかい</rt></ruby><br>（女性・子ども・外から来た人も参加）</td>
+            <td>子どもが減り、古い家も減った。みんなに開かないと続けられない</td>
+          </tr>
+          <tr>
+            <td>境内は何の場所？</td>
+            <td>市（いち）や<ruby>奉納相撲<rt>ほうのうずもう</rt></ruby>など、買い物と<ruby>娯楽<rt>ごらく</rt></ruby>の場</td>
+            <td>露店・子ども向けの催し・映画上映など、交流の場</td>
+            <td>買い物は商店街や大きなショッピングモールへ。神社は「集まる場所」に<ruby>専念<rt>せんねん</rt></ruby>するようになった</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-title">たんけんメモ｜「変わった」＝「おとろえた」ではない</p>
+      <p>
+        お祭りの日にちが変わったのも、女の人や子どもがお神輿をかつぐようになったのも、
+        <b>お祭りをやめないために、みんなで考えて決めたこと</b>です。
+        100年前とちがうのは、手をぬいたからではなく、<b>時代に合わせて工夫したから</b>。
+        ここは、ポスターにぜひ書いてほしいポイントです。
+      </p>
+    </div>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     第六章
+     ============================================================ -->
+<section id="ch6">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">第六章</p>
+      <h2>ポスターに使えるとっておき３つ</h2>
+      <p class="abstract">キャッチコピーと本文つき。そのまま使ってもいいし、自分のことばに書きなおしてもOKです。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="topic">
+      <p class="tag">とっておき ①</p>
+      <h3>学校のとなりに、英雄がいた</h3>
+      <p class="copyline">『学校のとなりに英雄がいた!?<br>南河原を洪水からすくった「大女様」と、ニコニコ松のなぞ』</p>
+      <p>
+        幸町小学校のすぐ東がわにある「<b>女躰大神</b>」は、地元の人から「<b>大女様（おおめさま）</b>」とよばれて親しまれています。
+      </p>
+      <p>
+        いまから400年以上前の戦国時代、この南河原のあたりは多摩川の大洪水で田んぼや家が流され、<b>村がなくなってしまう</b>という大きな危機に、何度もおそわれました。
+      </p>
+      <p>
+        そのとき、村人を助けるために、ひとりの強い心を持った女の人が、はげしく流れる多摩川の中に身を投げ、川の怒りをしずめたと言われています。
+        感謝した村人たちは、多摩川のほとりにあった「<b>ニコニコ松</b>」という大きな松の木の下にお祠を作り、そのゆうきある女の人をまつりました。これが女躰大神のはじまりです。
+      </p>
+      <p>
+        もともと秋におこなわれていたこのお祭りは、いま<b>8月の週末</b>におこなわれています。
+        子どもたちが夏休みに、安全にお神輿を楽しめるように——という理由です。
+      </p>
+      <div class="note">
+        <p class="note-title">ポスターにするときのコツ</p>
+        <p>
+          <b>「学校のとなり」</b>という近さを、いちばん大きく書くと目を引きます。
+          学校から神社までの<b>かんたんな地図</b>をそえると、見た人が「行ってみよう」と思えます。
+        </p>
+      </div>
+    </div>
+
+    <div class="topic">
+      <p class="tag">とっておき ②</p>
+      <h3>「幸」の名前は、梅の花から生まれた</h3>
+      <p class="copyline">『「幸区」と「幸町」のルーツは梅の花!?<br>明治天皇が見にきた、おめでたいまち』</p>
+      <p>
+        わたしたちの学校の名前にある「<b>幸（さいわい）</b>」という字。どこから来たか、知っていますか？
+      </p>
+      <p>
+        じつは、むかし幸区の<b>小向（こむかい）</b>には、「<b>小向梅林（こむかいばいりん）</b>」という、江戸時代から有名な、とてもきれいな梅の花畑がありました。
+      </p>
+      <p>
+        <b>明治17年（1884年）</b>、そのすばらしい梅を見るために、<b>明治天皇</b>がお見えになりました。
+        天皇陛下がおでかけになることを「<ruby>行幸<rt>ぎょうこう</rt></ruby>」といいます。
+      </p>
+      <p>
+        この光栄なできごとに感激した地いきの人たちは、<b>明治23年</b>に村どうしが合体したとき、行幸の「<b>幸</b>」の字をもらって「<ruby>御幸村<rt>みゆきむら</rt></ruby>」と名づけました。
+      </p>
+      <p>
+        そして——<b>昭和2年</b>に生まれた「<b>幸町小学校</b>」も、<b>昭和47年</b>に誕生した「<b>幸区</b>」も、
+        名前のもとをたどれば、<b>すべてこの梅見（行幸）</b>にたどりつくのです。
+      </p>
+
+      <figure class="fig" id="fig18">
+        <div class="fig-frame" aria-hidden="true">
+          <span class="fig-no">図 18</span>
+          <p class="fig-hint"><b>ここに絵をはる</b><br>明治時代の梅林と、行列（遠景）</p>
+        </div>
+        <figcaption><b>図18</b>　明治17年、小向梅林。満開の梅の中を行列が進む。</figcaption>
+        <details class="prompt noprint">
+          <summary>この絵をつくるプロンプト（Gemini用）</summary>
+          <div class="prompt-body">
+            <p class="prompt-aim">ねらい：「幸」の字の由来を絵にする。<b>実在の人物の顔は描かせない</b>ため、行列は必ず遠景・後ろ姿で指定する。</p>
+            <pre><code>[BASE STYLE] [SEPIA/ARCHIVAL] A large plum orchard in full bloom in early spring, 1880s Japan: rows of gnarled plum trees covered in pale blossoms, low hills and rice fields beyond. A formal procession of small distant figures in Meiji-era dress walks along a path between the trees, viewed from far away and from behind, all figures tiny and unrecognisable. Soft hazy light, no close-up faces, no portraits.</code></pre>
+            <button class="copy" type="button">プロンプトをコピー</button>
+          </div>
+        </details>
+      </figure>
+
+      <div class="note">
+        <p class="note-title">ポスターにするときのコツ</p>
+        <p>
+          <b>梅 → 行幸 → 御幸村 → 幸町小学校 → 幸区</b> という<b>矢印の図</b>にすると、ひと目で伝わります。
+          「わたしたちの学校の名前は、梅の花からできている」という一文で、しめくくるといいでしょう。
+        </p>
+      </div>
+    </div>
+
+    <div class="topic">
+      <p class="tag">とっておき ③</p>
+      <h3>どんぶらこ！　流されたお神輿が結んだ友情</h3>
+      <p class="copyline">『川を流されたお神輿が作った友情!?<br>小倉神社と、カッパのキュウリ祭り』</p>
+      <p>
+        幸区小倉にある「<b>小倉神社</b>」には、びっくりするようなお神輿の言いつたえがあります。
+      </p>
+      <p>
+        大むかし、お祭りの前にお神輿を鶴見川の水で洗い清めていたところ、うっかり手をすべらせてしまい、お神輿が川の流れに乗って<b>どんぶらこ</b>と流されてしまいました。
+      </p>
+      <p>
+        お神輿は、はるか下流の横浜市にある「<b>鶴見神社</b>」まで流れつき、親切な鶴見の人たちに助けあげられました。
+        これがきっかけで、<b>いまでもふたつの神社は、おたがいのお祭りに行き来して仲良くしています。</b>
+      </p>
+      <p>
+        また、小倉神社では毎年<b>7月5日</b>に「<b>胡瓜祭（きゅうりまつり）</b>」がおこなわれます。
+        これは、水害をおこす水神さま（<b>カッパ</b>）の大こうぶつであるキュウリをおそなえして、
+        「水害から村を守ってください」とおいのりする、めずらしいお祭りです。
+        むかしの村の人たちは、このお祭りが終わるまで<b>キュウリを食べずにがまんしていた</b>と言われています。
+      </p>
+      <div class="note">
+        <p class="note-title">ポスターにするときのコツ</p>
+        <p>
+          <b>小倉 → 鶴見までの川の地図</b>をかいて、お神輿が流れたルートに矢印を入れると、ものすごく目立ちます。
+          キュウリの絵と組み合わせて、<b>「失敗から生まれた友情」</b>というテーマでまとめるのもおすすめです。
+        </p>
+      </div>
+    </div>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     おわりに
+     ============================================================ -->
+<section id="owarini">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">おわりに</p>
+      <h2>自分で調べてみよう</h2>
+      <p class="abstract">この本に書いてあることは、スタート地点です。ここから先は、あなたの番。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3>調べる４つの方法</h3>
+    <p>
+      本やインターネットで読んだことを、<b>自分でたしかめる</b>と、ぐっと本物のポスターになります。
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th scope="col">方法</th><th scope="col">わかること</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>神社の掲示板・<ruby>由緒書<rt>ゆいしょがき</rt></ruby>を読む</td><td>その神社が、自分でどう説明しているか。いちばん確実な情報</td></tr>
+          <tr><td>川崎市立の図書館で調べる</td><td>『新編武蔵風土記稿』『神奈川県神社誌』など、もとになった古い記録</td></tr>
+          <tr><td>幸区役所や市民館できく</td><td>区の歴史のパンフレット、むかしの写真</td></tr>
+          <tr><td>家の人・近所の人にきく</td><td><b>本には書いていない話。</b>「むかし、お祭りでどんなことをした？」</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note caution">
+      <p class="note-title">⚠ 見に行くときの、４つの約束</p>
+      <p>
+        <b>①　かならず、おうちの人といっしょに行く。</b>とくに川の近くは、ひとりで行かない。<br>
+        <b>②　神社は「おいのりの場所」。</b>走りまわったり、大きな声を出したりしない。<br>
+        <b>③　写真をとる前に、聞く。</b>神社の人や、お祭りをしている人に「写真をとってもいいですか」と聞いてから。<br>
+        <b>④　人の顔が写った写真は、勝手に使わない。</b>ポスターにのせるときは、その人にきちんと<ruby>許可<rt>きょか</rt></ruby>をもらう。
+      </p>
+    </div>
+
+    <h3>最後に</h3>
+    <p>
+      幸区は、たいらで、川にはさまれた、洪水と<ruby>隣<rt>となり</rt></ruby>合わせの土地でした。
+      それでも、人はここを出ていきませんでした。田んぼをつくり、神社を建て、お祭りをして、100年、200年、400年と暮らしつづけました。
+    </p>
+    <p>
+      お神輿をかつぐ人たちのかけ声は、
+      <b>「この土地で暮らしていく」という、ずっとむかしからの返事</b>なのかもしれません。
+    </p>
+
+    <figure class="fig" id="fig19">
+      <div class="fig-frame" aria-hidden="true">
+        <span class="fig-no">図 19</span>
+        <p class="fig-hint"><b>ここに絵をはる</b><br>夕方の多摩川と、まち（表紙とおなじ絵でもOK）</p>
+      </div>
+      <figcaption><b>図19</b>　夕方の多摩川。この川と、ずっとつきあってきた。</figcaption>
+      <details class="prompt noprint">
+        <summary>この絵をつくるプロンプト（Gemini用）</summary>
+        <div class="prompt-body">
+          <p class="prompt-aim">ねらい：表紙とセットになる、しめくくりの1枚。表紙に使ってもよい。</p>
+          <pre><code>[BASE STYLE] Wide view of a broad calm river at golden hour. Low grassy floodplain in the foreground, a town of low houses, factory chimneys and a few apartment towers along the far bank, distant blue hills. On the near riverbank path, a small group of people in dark indigo happi coats walks away from the camera carrying a portable shrine, tiny in the frame. Warm low sun, long shadows, calm and hopeful.</code></pre>
+          <button class="copy" type="button">プロンプトをコピー</button>
+        </div>
+      </details>
+    </figure>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     ことばのじてん
+     ============================================================ -->
+<section id="glossary">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">巻末</p>
+      <h2>ことばのじてん</h2>
+      <p class="abstract">この本に出てきた、ちょっとむずかしいことば。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="glossary">
+      <div><dt><ruby>沖積低地<rt>ちゅうせきていち</rt></ruby></dt><dd>川が運んできた土やすなが積もってできた、たいらで低い土地。作物はよく育つが、洪水に弱い。</dd></div>
+      <div><dt><ruby>鎮守<rt>ちんじゅ</rt></ruby></dt><dd>その村や地いきを守ってくれる神社。「村の守り神」。</dd></div>
+      <div><dt><ruby>氏子<rt>うじこ</rt></ruby></dt><dd>その神社を支え、お祭りをおこなう地いきの人たち。</dd></div>
+      <div><dt><ruby>例大祭<rt>れいたいさい</rt></ruby></dt><dd>神社で一年にいちどおこなわれる、いちばん大切なお祭り。</dd></div>
+      <div><dt><ruby>渡御<rt>とぎょ</rt></ruby></dt><dd>お神輿にのった神さまが、氏子のまちをまわること。</dd></div>
+      <div><dt><ruby>宵宮<rt>よいみや</rt></ruby></dt><dd>お祭り本番の前の日の夜におこなう行事。</dd></div>
+      <div><dt><ruby>境内<rt>けいだい</rt></ruby></dt><dd>神社やお寺の、しきちの中。</dd></div>
+      <div><dt><ruby>御祭神<rt>ごさいじん</rt></ruby></dt><dd>その神社にまつられている神さま。</dd></div>
+      <div><dt><ruby>勧請<rt>かんじょう</rt></ruby></dt><dd>ほかの神社から神さまを分けてもらって、新しい神社をつくること。</dd></div>
+      <div><dt><ruby>合祀<rt>ごうし</rt></ruby></dt><dd>ふたつ以上の神社をひとつにまとめること。小倉神社は八雲神社と八幡神社を合祀した。</dd></div>
+      <div><dt><ruby>遷座<rt>せんざ</rt></ruby></dt><dd>神社を、別の場所へうつすこと。「引っこし」。</dd></div>
+      <div><dt><ruby>湯花式<rt>ゆばなしき</rt></ruby>・<ruby>湯立<rt>ゆだて</rt></ruby>の式</dt><dd>にえたお湯を笹の葉でまきちらし、けがれを祓う神事。</dd></div>
+      <div><dt><ruby>御旅所<rt>おたびしょ</rt></ruby></dt><dd>渡御のとちゅうで、お神輿がひと休みする決まった場所。</dd></div>
+      <div><dt><ruby>板碑<rt>いたび</rt></ruby></dt><dd>鎌倉〜南北朝時代につくられた、うすい板のような石の<ruby>供養塔<rt>くようとう</rt></ruby>。</dd></div>
+      <div><dt><ruby>円墳<rt>えんぷん</rt></ruby></dt><dd>上から見ると丸い形をした、古墳（むかしのお墓）。</dd></div>
+      <div><dt><ruby>行幸<rt>ぎょうこう</rt></ruby></dt><dd>天皇が外へおでかけになること。「幸」の字はここから来ている。</dd></div>
+      <div><dt><ruby>宿場町<rt>しゅくばまち</rt></ruby></dt><dd>街道の途中にあって、旅人がとまる宿が集まったまち。川崎宿もそのひとつ。</dd></div>
+      <div><dt><ruby>操車場<rt>そうしゃじょう</rt></ruby></dt><dd>貨物列車の車両をつなぎかえたり、行き先ごとに分けたりする、とても広い鉄道の施設。</dd></div>
+      <div><dt><ruby>禁忌<rt>きんき</rt></ruby></dt><dd>「これだけは、してはいけない」という決まりごと。タブー。</dd></div>
+      <div><dt>アニミズム</dt><dd>山・川・木・岩など、しぜんのものすべてに神さまや魂が宿るという考え方。</dd></div>
+      <div><dt><ruby>無形民俗文化財<rt>むけいみんぞくぶんかざい</rt></ruby></dt><dd>形のない「行事」や「わざ」のうち、大切に残していこうと国や県が決めたもの。</dd></div>
+    </dl>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     絵のつくりかた（おとなの方へ）
+     ============================================================ -->
+<section id="art" class="noprint">
+  <div class="chapter-open">
+    <div class="wrap">
+      <p class="kai">おとなの方へ</p>
+      <h2>絵のつくりかた</h2>
+      <p class="abstract">挿絵の枠を、生成AI（Gemini）でうめるための手順とプロンプトです。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3>手順は３つだけ</h3>
+    <p>
+      <b>①</b> 下の <b>[BASE STYLE]</b> をコピーする。<br>
+      <b>②</b> そのうしろに、各図の <b>Subject（本文中の「プロンプト」）</b> をつなげる。<br>
+      <b>③</b> むかしの場面（図2・8・10・13・18）は、さらに <b>[SEPIA/ARCHIVAL]</b> の一文を足す。
+    </p>
+    <p>
+      この３つを守ると、<b>19枚ぜんぶが「同じカメラマンが撮った1冊」に見えます。</b>（表紙は図19と共用できるので、必要な絵は19枚です。）
+      逆に、図ごとに書き方を変えると、絵柄がバラバラになって本らしく見えなくなります。
+    </p>
+
+    <h4>[BASE STYLE]　全カットの先頭に貼るもの</h4>
+    <div class="prompt">
+      <div class="prompt-body">
+        <pre><code>Photorealistic documentary photograph for a children's local-history book about Kawasaki, Kanagawa, Japan.
+Shot on a full-frame camera, 35mm lens, f/4, natural daylight, soft overcast or low-angle sun, gentle warm colour grading with muted greens and slate blues, fine film grain, eye-level or slightly elevated viewpoint, calm and respectful everyday mood, 4:3 aspect ratio.
+People are shown from a distance or from behind; no identifiable faces, no portraits.
+No text, no letters, no captions, no watermark, no logo, no brand marks, no signature.
+Subject:</code></pre>
+        <button class="copy" type="button">[BASE STYLE] をコピー</button>
+      </div>
+    </div>
+
+    <h4>[SEPIA/ARCHIVAL]　むかしの場面だけに足すもの</h4>
+    <div class="prompt">
+      <div class="prompt-body">
+        <pre><code>Rendered as a faded archival photograph from the early 20th century: warm sepia and desaturated tones, slightly soft focus toward the edges, visible film grain and a few fine scratches, as if scanned from an old silver print.</code></pre>
+        <button class="copy" type="button">[SEPIA/ARCHIVAL] をコピー</button>
+      </div>
+    </div>
+
+    <h4>Negative prompt（入れられるモデルの場合）</h4>
+    <div class="prompt">
+      <div class="prompt-body">
+        <pre><code>text, letters, kanji, signage with readable characters, watermark, logo, signature, anime, cartoon, illustration, 3D render, CGI, oversaturated HDR, harsh flash, distorted hands, extra limbs, extra fingers, close-up faces, celebrity likeness, modern cars in historical scenes</code></pre>
+        <button class="copy" type="button">Negative prompt をコピー</button>
+      </div>
+    </div>
+
+    <h3>図の一覧（どこに何枚いるか）</h3>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th scope="col">図</th><th scope="col">内容</th><th scope="col">時代</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">表紙</td><td>夕方の多摩川と、お神輿の行列（<a href="#fig19">図19</a>と共用可）</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig1">図1</a></td><td>空から見たふたつの川とまち</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig2">図2</a></td><td>洪水につかった田んぼ</td><td>むかし</td></tr>
+          <tr><td class="num"><a href="#fig3">図3</a></td><td>町を進むお神輿（渡御）</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig4">図4</a></td><td>川ぞいの社とニコニコ松</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig5">図5</a></td><td>湯花式（釜と笹）</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig6">図6</a></td><td>夜あけの丘とツル</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig7">図7</a></td><td>冬至の星祭</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig8">図8</a></td><td>操車場の建設と小さな社</td><td>むかし</td></tr>
+          <tr><td class="num"><a href="#fig9">図9</a></td><td>万燈神輿</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig10">図10</a></td><td>天神の市</td><td>むかし</td></tr>
+          <tr><td class="num"><a href="#fig11">図11</a></td><td>そなえられたキュウリ</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig12">図12</a></td><td>木彫りのカッパ像</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig13">図13</a></td><td>川を流れるお神輿</td><td>むかし</td></tr>
+          <tr><td class="num"><a href="#fig14">図14</a></td><td>出土した刀剣と板碑</td><td>いま（展示）</td></tr>
+          <tr><td class="num"><a href="#fig15">図15</a></td><td>孔雀と玉の２基</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig16">図16</a></td><td>河川敷のどんど焼き</td><td>いま</td></tr>
+          <tr><td class="num"><a href="#fig17">図17</a></td><td>100年の変化（3コマ）</td><td>3時代</td></tr>
+          <tr><td class="num"><a href="#fig18">図18</a></td><td>小向梅林と行列（遠景）</td><td>むかし</td></tr>
+          <tr><td class="num"><a href="#fig19">図19</a></td><td>夕方の多摩川</td><td>いま</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note caution">
+      <p class="note-title">⚠ 生成AIの絵を、冊子にのせるときの注意</p>
+      <p>
+        <b>① これは「実在の神社の写真」ではありません。</b>
+        あくまでイメージ画です。冊子には「<b>この絵はイメージです（生成AIで作成）</b>」と、はっきり書いてください。
+        実物とちがう建物が描かれることがあります。
+      </p>
+      <p>
+        <b>② 実在の人物は描かせない。</b>
+        明治天皇や太田道灌など、実在した人の顔を写真そっくりに作らせるのは避けてください。
+        図18のプロンプトは、そのために<b>「遠景・後ろすがた・顔が判別できない」</b>と指定してあります。
+      </p>
+      <p>
+        <b>③ 学校で使うときは、先生に確認を。</b>
+        生成AIの利用について、学校や教育委員会のルールが決まっている場合があります。
+      </p>
+      <p>
+        <b>④ いちばんいいのは、自分でとった写真です。</b>
+        じっさいに神社へ行って（許可をもらって）撮った1枚は、AIの絵より何倍も価値があります。
+        AIの絵は「<b>行けない場所・むかしの場面</b>」を補うために使うのがおすすめです。
+      </p>
+    </div>
+
+    <a class="backtop" href="#toc">↑ もくじにもどる</a>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ============================================================
+     フッター
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <h2>この本のもとになった調べもの</h2>
+    <p>
+      本書は、川崎市幸区および周辺地域の伝統祭礼・水神信仰・近代以降の地誌的変化についてまとめた調査メモを、
+      小学5年生が読めるように書きなおしたものです。おもな手がかりは次のとおりです。
+    </p>
+    <ul>
+      <li>各神社の社伝・由緒書き、および境内の掲示</li>
+      <li>『<ruby>新編武蔵風土記稿<rt>しんぺんむさしふどきこう</rt></ruby>』『神奈川県神社誌』などの記録</li>
+      <li>川崎市・幸区が公開している地域史の資料</li>
+    </ul>
+    <p>
+      <b>神社の創建年代や言いつたえには、複数の説があるものが含まれます。</b>
+      本書は「地域にどう語りつがれてきたか」を大切にして書いています。
+      展示や配布物として世に出す前には、各神社・川崎市幸区役所・図書館などで、事実関係をご確認ください。
+      お祭りの開催日は年によって変わります。
+    </p>
+    <p style="margin-bottom:0;opacity:.7">
+      幸町小学校 創立100周年　総合的な学習の時間　資料集<br>
+      挿絵の枠は、児童の作品・撮影写真・生成AIの画像のいずれでも使えるようにしてあります。
+    </p>
+  </div>
+</footer>
+
+<script>
+/* <html> タグを書かない構成（Artifactの雛形に合わせる）なので、言語だけJSで指定する */
+document.documentElement.lang = 'ja';
+
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('button.copy');
+  if (!btn) return;
+  var pre = btn.closest('.prompt-body').querySelector('pre');
+  if (!pre) return;
+  var label = btn.textContent;
+  var done = function () {
+    btn.textContent = 'コピーしました ✓';
+    setTimeout(function () { btn.textContent = label; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pre.innerText).then(done, fallback);
+  } else {
+    fallback();
+  }
+  function fallback() {
+    var sel = window.getSelection();
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { document.execCommand('copy'); done(); }
+    catch (err) { btn.textContent = '選択しました。Ctrl+Cでコピー'; }
+  }
+});
+</script>
